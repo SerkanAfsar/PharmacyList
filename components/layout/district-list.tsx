@@ -5,31 +5,31 @@ import { CityUrlGenerator, cn, DistrictUrlGenerator } from "@/lib";
 import Link from "next/link";
 import CustomSearchInput from "../ui/custom-search-input";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import ArrowRight from "@/public/icons/arrow-right.svg";
 import Check from "@/public/icons/check.svg";
 
 type DistrictListProps = {
-  districts: DistrictType[];
-  activeDistrict?: DistrictType;
+  districts: Pick<DistrictType, "districtName" | "slug">[];
+  activeDistrictSlug?: string;
   citySlug: string;
+  type: "normal" | "duty";
 };
 export default function DistrictList({
   districts,
-  activeDistrict,
+  activeDistrictSlug,
   citySlug,
+  type,
 }: DistrictListProps) {
   const [value, setValue] = useState<string>("");
+
   const districtList = value
     ? districts.filter((a) =>
         a.districtName.toLocaleLowerCase().includes(value.toLocaleLowerCase()),
       )
     : districts;
+
   return (
-    <CustomElement
-      as="aside"
-      className="shrink-0 grow-0 rounded-xl border border-gray-300 p-3 lg:w-[280px]"
-    >
+    <>
       <CustomElement className="flex items-center justify-between">
         <CustomElement as="h3" className="text-lg font-bold text-[#172B43]">
           İlçeler
@@ -46,34 +46,42 @@ export default function DistrictList({
         firstVal={value}
         placeholder="İlçe Seçiniz"
         onChange={(val: string) => setValue(val)}
-        className="mt-4"
+        className="mt-4 w-full"
       />
 
       <CustomElement as="nav" className="mt-2 block w-full">
         <CustomElement
           as="ul"
-          className="max-h-[400px] overflow-y-auto overscroll-contain"
+          className="max-h-100 overflow-y-auto overscroll-contain"
         >
           <DistrictItem
-            active={!activeDistrict}
+            active={!activeDistrictSlug}
             citySlug={citySlug}
             slug={""}
             title={"Bütün İlçeler"}
+            type={type}
           />
           {districtList.map((item) => {
             return (
               <DistrictItem
-                active={activeDistrict?.id === item.id}
+                active={activeDistrictSlug === item.slug}
                 citySlug={citySlug}
                 slug={item.slug}
                 title={item.districtName}
-                key={item.id}
+                key={item.slug}
+                type={type}
               />
             );
           })}
         </CustomElement>
       </CustomElement>
-    </CustomElement>
+    </>
+    // <CustomElement
+    //   as="aside"
+    //   className="w-full shrink-0 grow-0 rounded-xl border border-gray-300 p-3 lg:w-70"
+    // >
+
+    // </CustomElement>
   );
 }
 
@@ -82,23 +90,25 @@ function DistrictItem({
   title,
   slug,
   citySlug,
+  type,
 }: {
   active: boolean;
   title: string;
   slug: string;
   citySlug: string;
+  type: "duty" | "normal";
 }) {
   const Icon = active ? Check : ArrowRight;
 
   const url =
-    DistrictUrlGenerator({ citySlug, districtSlug: slug }) ??
-    CityUrlGenerator({ slug: citySlug })!;
+    DistrictUrlGenerator({ citySlug, districtSlug: slug, type }) ??
+    CityUrlGenerator({ slug: citySlug, type })!;
 
   return (
     <CustomElement as="li" className="block w-full">
       <Link
         className={cn(
-          "flex w-full items-center justify-between rounded-lg p-3 text-sm font-semibold",
+          "flex w-full items-center justify-between rounded-lg p-3 text-sm font-semibold capitalize",
           active && "bg-lightblue text-primary",
         )}
         href={url}

@@ -12,7 +12,7 @@ export default function Home() {
         component={<CityList func={getCityList} />}
         fallback={<CityListLoader />}
         title="Şehir Listesi"
-        className="container mt-12 mb-14"
+        className="mt-4 mb-14 lg:mt-8"
         as={"section"}
       />
     </>

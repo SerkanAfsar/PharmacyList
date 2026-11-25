@@ -34,6 +34,7 @@ export type EnvDataType = {
   SiteName: string;
   SECRET_KEY: string;
   PaginationCount: number;
+  GoogleMapsApiKey: string;
 };
 
 export type ErrorResult = { [key: string]: string } | null | undefined;

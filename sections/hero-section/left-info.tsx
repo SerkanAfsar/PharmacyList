@@ -7,7 +7,7 @@ import { MainMenus } from "@/lib";
 
 export default function LeftInfo() {
   return (
-    <CustomElement className="flex w-full max-w-135 flex-col items-start justify-start gap-4">
+    <CustomElement className="flex w-full flex-col items-center justify-center gap-4 max-lg:gap-3 lg:w-135 lg:items-start lg:justify-center">
       <CustomElement className="flex items-center justify-center gap-2">
         <MapIcon />
         <CustomElement
@@ -19,7 +19,7 @@ export default function LeftInfo() {
       </CustomElement>
       <CustomElement
         as="h1"
-        className="text-[52px] leading-14 font-bold tracking-[-2px] text-[#172B43]"
+        className="text-center text-[46px] leading-14 font-bold tracking-[-2px] text-[#172B43] max-md:text-[35px] max-md:leading-12 max-sm:text-[28px] max-sm:leading-10 lg:text-left xl:text-[52px]"
       >
         Aradığınız eczaneye
         <br />{" "}
@@ -27,11 +27,14 @@ export default function LeftInfo() {
           bir adım daha yakın.
         </CustomElement>
       </CustomElement>
-      <CustomElement as="p" className="leading-7">
+      <CustomElement
+        as="p"
+        className="text-center leading-6 max-md:text-sm md:max-w-[540px] lg:text-left"
+      >
         İlinizi seçin, eczaneleri ve nöbetçi eczane bilgilerini keşfedin.
         İhtiyacınız olan eczaneyi bulmak için buradan başlayın.
       </CustomElement>
-      <CustomElement className="flex w-full flex-row gap-4">
+      <CustomElement className="flex w-full flex-row items-center justify-center gap-4 text-center max-md:flex-col lg:items-center lg:justify-start">
         <CustomLinkButton
           icon={<ArrowDown />}
           title="İlinizi seçin"

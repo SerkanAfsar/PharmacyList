@@ -20,4 +20,8 @@ export const ApiUrlList = {
     }: CitySlugPharmacyPaginationType & { cityId: number }) =>
       `/districts/${slug}/pharmacies?page=${page}&pageSize=${pageSize}&cityId=${cityId}`,
   },
+  DutyPharmacies: {
+    ByCitySlug: ({ citySlug }: { citySlug: string }) =>
+      `/city/${citySlug}/duty-pharmacies`,
+  },
 } as const;

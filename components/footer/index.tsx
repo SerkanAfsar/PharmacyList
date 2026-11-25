@@ -13,7 +13,7 @@ export default function Footer() {
     >
       <CustomElement
         as="section"
-        className="container flex! w-full flex-row items-start justify-between gap-4"
+        className="container flex! w-full flex-col items-start justify-between gap-4 lg:flex-row"
       >
         <FooterAbout />
         <FooterNav />

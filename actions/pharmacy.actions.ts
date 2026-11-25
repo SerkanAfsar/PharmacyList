@@ -1,6 +1,11 @@
-import { ApiUrlList, BaseFetch, CacheKeys, getErrResult } from "@/lib";
-import { CitySlugPharmacyPaginationType, PharmacyType } from "@/types";
-import { cacheTag } from "next/cache";
+import { ApiUrlList, BaseFetch, CacheKeys, getErrResult, slugUrl } from "@/lib";
+import {
+  CitySlugPharmacyPaginationType,
+  DayType,
+  DutyPharmacyCityItemType,
+  PharmacyType,
+} from "@/types";
+import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
 
 export async function getPharmacyListByCitySlugAsync({
@@ -26,7 +31,8 @@ export async function getPharmacyListByCitySlugAsync({
     const err = getErrResult(errors);
     throw new Error(err);
   }
-  return { entities: entities!, rowCount: rowCount! };
+
+  return { data: entities!, rowCount: rowCount! };
 }
 
 export async function getPharmacyListByDistrictSlugAsync({
@@ -53,5 +59,58 @@ export async function getPharmacyListByDistrictSlugAsync({
     const err = getErrResult(errors);
     throw new Error(err);
   }
-  return { entities: entities!, rowCount: rowCount! };
+  return { data: entities!, rowCount: rowCount! };
+}
+
+export async function getDutyPharmacyListByCitySlug({
+  citySlug,
+  districtSlug,
+  dayType = DayType.TODAY,
+}: {
+  citySlug: string;
+  districtSlug?: string;
+  dayType?: DayType;
+}) {
+  "use cache";
+  cacheTag(`DutyPharmacyList:${citySlug}:${districtSlug}:${dayType}`);
+  cacheLife({
+    stale: 60, // 1 dakika (tarayıcı cache)
+    revalidate: 600, // 10 dakika (sunucu cache yenileme)
+    expire: 660, // 11 dakika (zorunlu yenileme)
+  });
+  if (!citySlug) return notFound();
+
+  const { entity, errors, success, statusCode } =
+    await BaseFetch<DutyPharmacyCityItemType>({
+      method: "GET",
+      url: ApiUrlList.DutyPharmacies.ByCitySlug({
+        citySlug,
+      }),
+    });
+
+  if (statusCode == 404 || !entity) {
+    return notFound();
+  }
+
+  if (!success && errors) {
+    const err = getErrResult(errors);
+    throw new Error(err);
+  }
+  if (districtSlug) {
+    const districtPharmacyItems = entity[dayType].items.find(
+      (a) => slugUrl(a.districtName) == districtSlug,
+    );
+
+    return {
+      data: {
+        ...entity,
+        [dayType]: {
+          date: entity[dayType].date,
+          items: [districtPharmacyItems],
+        },
+      },
+    };
+  }
+
+  return { data: entity };
 }

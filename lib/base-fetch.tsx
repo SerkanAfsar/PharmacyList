@@ -18,9 +18,9 @@ export async function BaseFetch<EntityType extends object>({
 
   const contentHeader = response.headers.get("Content-Type");
   if (!contentHeader || !contentHeader.includes("application/json"))
-    throw new Error("Backend Error");
+    throw new Error(response.statusText ?? "Backend Error");
 
-  const result = (await response.json()) as ResponseResult<EntityType>;
+  const result: ResponseResult<EntityType> = await response.json();
 
   return result;
 }

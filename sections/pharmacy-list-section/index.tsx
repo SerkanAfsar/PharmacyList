@@ -1,28 +1,37 @@
 import PharmacyItem from "@/components/items/pharmacy-item";
-import { PharmacyType } from "@/types";
+import { getDutyPharmacyListByData, IsDutyPharmacyItemGuard } from "@/lib";
+
+import { DayType, DutyPharmacyCityItemType, PharmacyType } from "@/types";
+
+export type PharmacyListSectionProps = {
+  func: Promise<
+    | {
+        data: PharmacyType[] | DutyPharmacyCityItemType;
+        rowCount?: number;
+      }
+    | undefined
+  >;
+  dayType?: DayType;
+};
 
 export default async function PharmacyListSection({
   func,
-  cityName,
-  districtName,
-}: {
-  func: Promise<{ entities: PharmacyType[]; rowCount: number } | undefined>;
-  cityName: string;
-  districtName?: string;
-}) {
+  dayType = DayType.TODAY,
+}: PharmacyListSectionProps) {
   const result = await func;
+
+  if (!result) return null;
+
+  const arr = IsDutyPharmacyItemGuard(result.data)
+    ? getDutyPharmacyListByData(result.data[dayType])
+    : result.data;
+
+  if (!arr) return null;
 
   return (
     <>
-      {result?.entities.map((item) => {
-        return (
-          <PharmacyItem
-            cityName={cityName}
-            item={item}
-            key={item.id}
-            districtName={districtName}
-          />
-        );
+      {arr.map((item, index) => {
+        return <PharmacyItem item={item} key={index} />;
       })}
     </>
   );

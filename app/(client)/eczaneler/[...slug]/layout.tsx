@@ -4,6 +4,7 @@ import {
   getDistrictDetailWithSlug,
 } from "@/actions";
 import CustomElement from "@/components/base/custom-element";
+import { AsyncSection } from "@/components/feedback";
 import DistrictList from "@/components/layout/district-list";
 import InnerHeader from "@/components/layout/inner-header";
 import LayoutBreadCrumb from "@/components/layout/layout-breadcrumb";
@@ -62,19 +63,31 @@ export default async function Layout({
         districtCount={city.districts.length.toString()}
         plateCode={city.plateCode.toString()}
         title={title}
+        type="normal"
       />
       <LayoutInfo />
 
       <CustomElement as="section" className="mb-5">
-        <CustomElement className="flex w-full items-start justify-start gap-4">
-          <DistrictList
-            citySlug={city.slug}
-            districts={city.districts}
-            activeDistrict={district}
-          />
+        <CustomElement className="flex w-full flex-col items-start justify-start gap-4 lg:flex-row">
+          <CustomElement
+            as="aside"
+            className="w-full shrink-0 grow-0 rounded-xl border border-gray-300 p-3 lg:w-70"
+          >
+            <DistrictList
+              citySlug={city.slug}
+              districts={city.districts}
+              activeDistrictSlug={slug[1]}
+              type="normal"
+            />
+          </CustomElement>
+
           <CustomElement className="flex-auto">
-            <CityNavigationInfo cityName={city.cityName} citySlug={slug[0]} />
-            <CustomElement className="mt-4 grid! w-full grid-cols-2 gap-4">
+            <AsyncSection
+              component={<CityNavigationInfo params={params} type="normal" />}
+              fallback={null}
+              title="Linkler"
+            />
+            <CustomElement className="mt-4 grid! w-full grid-cols-1 gap-4 md:grid-cols-2">
               {children}
             </CustomElement>
             <LayoutPagination
@@ -91,9 +104,7 @@ export default async function Layout({
 
 export async function generateStaticParams() {
   const result = await getCityList();
-
   const arr = [];
-
   if (result) {
     for (let i = 0; i < result.length; i++) {
       const city = result[i];

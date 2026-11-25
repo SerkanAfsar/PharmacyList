@@ -14,7 +14,7 @@ export default function Logo() {
       </CustomElement>
       <CustomElement
         as="span"
-        className="text-2xl font-bold tracking-[-0.6px] text-[#172B43]"
+        className="text-xl font-bold tracking-[-0.6px] text-[#172B43] lg:text-2xl"
       >
         Eczane Rehberi
       </CustomElement>

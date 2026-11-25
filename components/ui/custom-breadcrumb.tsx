@@ -84,16 +84,20 @@ export default function CustomBreadCrumb({
   title,
 }: CustomBreadCrumbProps) {
   return (
-    <Breadcrumb>
+    <Breadcrumb className="flex w-full justify-center text-center md:justify-start">
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href={"/"}>Ansayfa</BreadcrumbLink>
+          <BreadcrumbLink title="Anasayfa" href={"/"}>
+            Anasayfa
+          </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         {items?.map((item) => (
           <Fragment key={`${item.url}-${item.title}`}>
             <BreadcrumbItem>
-              <BreadcrumbLink href={item.url}>{item.title}</BreadcrumbLink>
+              <BreadcrumbLink title={item.title} href={item.url}>
+                {item.title}
+              </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
           </Fragment>

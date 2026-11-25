@@ -28,7 +28,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "app/(client)/nobetci-eczaneler/[...slug]/_components/district-l"
   ],
   "exclude": ["node_modules"]
 }

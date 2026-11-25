@@ -2,8 +2,8 @@ import {
   getPharmacyListByCitySlugAsync,
   getPharmacyListByDistrictSlugAsync,
 } from "@/actions";
-import Pagination from "@/components/base/pagination";
 import { Suspense } from "react";
+import Pagination from "../base/pagination";
 
 export default async function LayoutPagination({
   type,

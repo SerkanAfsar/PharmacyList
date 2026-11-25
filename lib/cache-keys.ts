@@ -22,4 +22,6 @@ export const CacheKeys = {
     }: CitySlugPharmacyPaginationType & { cityId: number }) =>
       `PharmacyAll:${slug}:${cityId}:${page}:${pageSize}:`,
   },
+  DutyPharmacy: ({ citySlug }: { citySlug: string }) =>
+    `DutyPharmacies:${citySlug}`,
 } as const;

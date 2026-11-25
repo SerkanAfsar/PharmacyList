@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useState } from "react";
 import CustomElement from "../base/custom-element";
 import SearchIcon from "@/public/icons/search.svg";

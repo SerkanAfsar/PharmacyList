@@ -8,10 +8,8 @@ export default function Menu() {
   const pathName = usePathname();
   const firstPath = pathName != "/" ? `/${pathName.split("/")[1]}` : "/";
 
-  console.log(firstPath);
-
   return (
-    <CustomElement as="nav" className="inline-block">
+    <CustomElement as="nav" className="hidden lg:inline-block">
       <CustomElement
         as="ul"
         className="flex flex-row items-center justify-center gap-2"

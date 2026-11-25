@@ -1,9 +1,10 @@
 import {
-  getDistrictDetailWithSlug,
   getPharmacyListByCitySlugAsync,
   getPharmacyListByDistrictSlugAsync,
 } from "@/actions";
 import { getCityDetailWithSlug } from "@/actions/city.actions";
+import GoogleMapsModal from "@/components/items/google-maps-modal";
+import { PharmacyContextProvider } from "@/contexts/pharmacy-item-context";
 
 import PharmacyListSection from "@/sections/pharmacy-list-section";
 import { notFound } from "next/navigation";
@@ -25,13 +26,8 @@ export default async function Page({
     page: pageNumber,
     pageSize: 8,
   });
-  let district;
 
   if (slug.length == 2) {
-    district = await getDistrictDetailWithSlug({
-      cityId: city.id,
-      slug: slug[1],
-    });
     func = getPharmacyListByDistrictSlugAsync({
       cityId: city.id,
       page: pageNumber,
@@ -41,10 +37,9 @@ export default async function Page({
   }
 
   return (
-    <PharmacyListSection
-      func={func}
-      districtName={district?.districtName}
-      cityName={city.cityName}
-    />
+    <PharmacyContextProvider>
+      <PharmacyListSection func={func} />
+      <GoogleMapsModal />
+    </PharmacyContextProvider>
   );
 }

@@ -1,25 +1,28 @@
-import { PharmacyType } from "@/types";
+"use client";
+import { DutyPharmacyType, PharmacyType } from "@/types";
 import CustomElement from "../base/custom-element";
 import PlusIcon from "@/public/icons/plusbig.svg";
 import MapIcon from "@/public/icons/map.svg";
 import PhoneIcon from "@/public/icons/phone.svg";
 import ArrowTopRight from "@/public/icons/arrow-top-right.svg";
 import CustomLinkButton from "../ui/custom-link-button";
+import { usePharmacyContext } from "@/contexts/pharmacy-item-context";
 
 type PharmacyItemProps = {
-  item: PharmacyType;
-  cityName: string;
-  districtName?: string;
+  item: PharmacyType | DutyPharmacyType;
 };
-export default function PharmacyItem({
-  item,
-  cityName,
-  districtName,
-}: PharmacyItemProps) {
+export default function PharmacyItem({ item }: PharmacyItemProps) {
+  const { setItem } = usePharmacyContext();
+
+  const googleMapsUrl =
+    item.latitude && item.longitude
+      ? `https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}&travelmode=driving`
+      : undefined;
+
   return (
     <CustomElement
       as="article"
-      className="rounded-lg border border-gray-200 p-4"
+      className="flex w-full flex-col items-start justify-items-start rounded-lg border border-gray-200 p-4"
     >
       <CustomElement
         as="header"
@@ -37,11 +40,11 @@ export default function PharmacyItem({
             as="span"
             className="-mt-1 text-sm text-[12px] font-semibold"
           >
-            {cityName} / {districtName ?? item.district?.districtName}
+            {item.cityName} / {item.districtName}
           </CustomElement>
         </CustomElement>
       </CustomElement>
-      <CustomElement className="mt-4 ml-1 flex items-start justify-start gap-2 border-b border-[#E2E9F0] pb-4">
+      <CustomElement className="mt-4 ml-1 flex w-full items-start justify-start gap-2 border-b border-[#E2E9F0] pb-4">
         <CustomElement className="shink-0 grow-0">
           <MapIcon />
         </CustomElement>
@@ -52,34 +55,54 @@ export default function PharmacyItem({
           >
             ADRES
           </CustomElement>
-          <CustomElement as="p" className="text-sm capitalize">
+          <CustomElement as="p" className="text-sm leading-7 capitalize">
             {item.address.toLocaleLowerCase()}
           </CustomElement>
         </CustomElement>
       </CustomElement>
-      <CustomElement className="mt-4 ml-2 flex items-center justify-start gap-2">
+      <CustomElement className="mt-4 mb-4 ml-2 flex w-full items-center justify-start gap-2">
         <PhoneIcon />
         <CustomElement as="span" className="text-primary text-sm">
           {item.phone.trim()}
         </CustomElement>
       </CustomElement>
-      <CustomElement className="mt-4 ml-2 flex items-center justify-start gap-2">
-        <CustomElement
-          as="button"
-          className="bg-lightblue flex cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold"
-        >
-          <MapIcon />
-          <CustomElement as="span" className="text-primary">
-            Haritada Gör
+      <CustomElement className="mt-auto ml-2 flex w-full flex-wrap items-center justify-start gap-2 font-semibold md:flex-row">
+        {item.phone && (
+          <CustomLinkButton
+            type="outlined"
+            icon={<PhoneIcon />}
+            title="Ara"
+            className="flex-1 py-3 shadow-none"
+            url={`tel:+90${item.phone.replace(/\D/g, "").slice(1)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          />
+        )}
+
+        {googleMapsUrl && (
+          <CustomElement
+            as="button"
+            onClick={() => setItem(item)}
+            className="bg-lightblue flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold"
+          >
+            <MapIcon />
+            <CustomElement as="span" className="text-primary">
+              Haritada Gör
+            </CustomElement>
           </CustomElement>
-        </CustomElement>
-        <CustomLinkButton
-          type="outlined"
-          icon={<ArrowTopRight />}
-          title="Yol Tarifi"
-          className="hover:bg-primary py-3 shadow-none transition-all duration-300 hover:text-white"
-          url=""
-        />
+        )}
+
+        {googleMapsUrl && (
+          <CustomLinkButton
+            type="outlined"
+            icon={<ArrowTopRight />}
+            title="Yol Tarifi"
+            className="hover:bg-primary w-full py-3 shadow-none transition-all duration-300 hover:text-white"
+            url={googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          />
+        )}
       </CustomElement>
     </CustomElement>
   );

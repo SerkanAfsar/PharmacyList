@@ -6,7 +6,7 @@ import RightImage from "./right-image";
 export default function HeroSection() {
   return (
     <CustomElement as="section">
-      <CustomElement className="bg-lightblue container flex items-start justify-between gap-4 rounded-lg p-12!">
+      <CustomElement className="bg-lightblue container flex flex-col items-center justify-center gap-4 rounded-lg p-5 lg:flex-row lg:justify-between lg:p-12!">
         <LeftInfo />
         <RightImage />
       </CustomElement>

@@ -4,8 +4,14 @@ import Link from "next/link";
 import Chevron from "@/public/icons/chevron-right.svg";
 import { CityUrlGenerator } from "@/lib";
 
-export default function CityItem({ item }: { item: CityType }) {
-  const url = CityUrlGenerator({ slug: item.slug });
+export default function CityItem({
+  item,
+  type = "normal",
+}: {
+  item: CityType;
+  type: "normal" | "duty";
+}) {
+  const url = CityUrlGenerator({ slug: item.slug, type });
   return (
     <CustomElement as="article" className="block w-full">
       <Link
