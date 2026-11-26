@@ -1,4 +1,5 @@
 import {
+  getDistrictDetailWithSlug,
   getPharmacyListByCitySlugAsync,
   getPharmacyListByDistrictSlugAsync,
 } from "@/actions";
@@ -8,6 +9,84 @@ import { PharmacyContextProvider } from "@/contexts/pharmacy-item-context";
 
 import PharmacyListSection from "@/sections/pharmacy-list-section";
 import { notFound } from "next/navigation";
+import { CustomMetaProps } from "../../nobetci-eczaneler/[...slug]/page";
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: CustomMetaProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const { page } = await searchParams;
+
+  const city = await getCityDetailWithSlug(slug[0]);
+
+  let district;
+  if (slug.length == 2) {
+    district = await getDistrictDetailWithSlug({
+      cityId: city.id,
+      slug: slug[1],
+    });
+  }
+
+  if (page && isNaN(Number(page))) return notFound();
+  const pageNumber = page ? (Number(page) ?? 1) : 1;
+
+  const canonicalPathName = `https://www.eczanerehberi.org/eczaneler/${slug.join("/")}${page ? `?page=${pageNumber}` : ""}`;
+
+  const mainTitle = `${city.cityName} ${district ? district.districtName : ""}`;
+
+  return {
+    metadataBase: new URL("https://www.eczanerehberi.org"),
+
+    title: `${mainTitle} Eczaneleri`,
+
+    description: `${mainTitle} Eczaneleri. ${mainTitle} Telefon Numaraları ve Adresleri`,
+
+    keywords: ["nöbetçi eczane", `${mainTitle}`, "eczane"],
+
+    authors: [{ name: "Eczane Rehberi" }],
+
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
+    },
+
+    alternates: {
+      canonical: canonicalPathName,
+    },
+
+    openGraph: {
+      title: `${mainTitle} Eczaneleri`,
+      description: `${mainTitle} Eczaneleri. ${mainTitle} Eczane Telefon Numaraları ve Adresleri`,
+
+      url: canonicalPathName,
+      siteName: "Eczane Rehberi",
+      images: [
+        {
+          url: "/images/logo.png",
+          width: 1200,
+          height: 630,
+          alt: "Eczane Rehberi",
+        },
+      ],
+      locale: "tr_TR",
+      type: "website",
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title: `${mainTitle} Eczaneleri`,
+      description: `${mainTitle} Eczaneleri. ${mainTitle} Eczane Telefon Numaraları ve Adresleri`,
+      images: ["/images/logo.png"],
+    },
+  };
+}
 
 export default async function Page({
   params,

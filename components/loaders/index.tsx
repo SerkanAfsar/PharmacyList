@@ -179,13 +179,13 @@ export function DateDayListLoader() {
   return (
     <div
       aria-label="Nöbet günleri yükleniyor"
-      className="bg-lightblue mx-auto mt-4 inline-flex items-center justify-between gap-2 rounded-2xl border border-gray-300 p-1 px-2 md:ml-0"
+      className="bg-lightblue mx-auto mt-4 inline-flex items-center justify-between gap-4 rounded-2xl border border-gray-300 p-3 md:ml-0"
       role="status"
     >
       {["w-6", "w-10", "w-8"].map((titleWidth, index) => (
         <div
           aria-hidden="true"
-          className={`flex flex-col items-center justify-center gap-1 rounded-xl bg-white px-8 py-2.5 text-xs font-bold`}
+          className={`flex flex-col items-center justify-center gap-1 rounded-xl bg-white px-6 py-2.5 text-xs font-bold`}
           key={`${titleWidth}_${index}`}
         >
           <Skeleton className={`h-4 ${titleWidth}`} />

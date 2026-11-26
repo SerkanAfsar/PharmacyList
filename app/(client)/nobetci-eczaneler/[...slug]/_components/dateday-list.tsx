@@ -43,7 +43,7 @@ export default async function DateDayList({
   return (
     <CustomElement
       as="nav"
-      className="bg-lightblue mx-auto mt-4 inline-flex items-center justify-between gap-2 self-center rounded-2xl border border-gray-300 p-1 px-3 md:ml-0"
+      className="bg-lightblue mx-auto mt-4 inline-flex items-center justify-between gap-2 self-center rounded-2xl border border-gray-300 p-3 md:ml-0"
     >
       {list.map((elem) => {
         return (

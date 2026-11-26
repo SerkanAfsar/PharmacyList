@@ -85,7 +85,7 @@ export default function CustomBreadCrumb({
 }: CustomBreadCrumbProps) {
   return (
     <Breadcrumb className="flex w-full justify-center text-center md:justify-start">
-      <BreadcrumbList>
+      <BreadcrumbList className="text-[14px]">
         <BreadcrumbItem>
           <BreadcrumbLink title="Anasayfa" href={"/"}>
             Anasayfa
