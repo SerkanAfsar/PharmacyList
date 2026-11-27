@@ -43,13 +43,13 @@ export default async function DateDayList({
   return (
     <CustomElement
       as="nav"
-      className="bg-lightblue mx-auto mt-4 inline-flex items-center justify-between gap-2 self-center rounded-2xl border border-gray-300 p-3 md:ml-0"
+      className="bg-lightblue mx-auto mt-4 inline-flex items-center justify-between gap-2 self-center rounded-2xl border border-gray-300 p-3 max-md:w-full md:ml-0"
     >
       {list.map((elem) => {
         return (
           <Link
             className={cn(
-              "flex flex-col items-center justify-center gap-1 rounded-xl py-2.5 text-center text-xs font-bold md:px-7",
+              "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs font-bold md:px-7",
               pathName == elem.url && "bg-white",
             )}
             href={elem.url}

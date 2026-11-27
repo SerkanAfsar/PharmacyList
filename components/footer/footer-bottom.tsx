@@ -16,7 +16,7 @@ export default function FooterBottom() {
           as="span"
           className="text-primary font-bold underline underline-offset-2"
         >
-          Serkan Afşar
+          JesterColony
         </CustomElement>
       </CustomElement>
     </CustomElement>

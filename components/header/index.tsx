@@ -1,10 +1,14 @@
-import { Suspense } from "react";
+"use client";
+import { useState, Suspense } from "react";
 import CustomElement from "../base/custom-element";
 import Info from "./info";
 import Logo from "./logo";
 import Menu from "./menu";
+import AsideMenu from "./aside-menu";
+import List from "@/public/icons/list.svg";
 
 export default function Header() {
+  const [opened, setOpened] = useState<boolean>(false);
   return (
     <CustomElement as="header" className="block w-full">
       <CustomElement className="container my-6">
@@ -14,6 +18,12 @@ export default function Header() {
             <Menu />
           </Suspense>
           <Info />
+          <CustomElement className="lg:hidden" onClick={() => setOpened(true)}>
+            <List />
+          </CustomElement>
+          <Suspense>
+            <AsideMenu opened={opened} setOpened={setOpened} />
+          </Suspense>
         </CustomElement>
       </CustomElement>
     </CustomElement>

@@ -9,9 +9,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.eczanerehberi.org"),
 
-  title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Rehberi",
+  title: "Türkiye İl İlçe Nöbetçi Eczane Listesi",
 
-  description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi eczane rehberi",
+  description:
+    "Türkiye İl İlçe Nöbetçi Eczane Listesi - Telefon numaraları ve adresleri",
 
   keywords: ["eczane", "nöbetçi eczane", "eczaneler", "nöbetçi eczaneler"],
 
@@ -27,12 +28,14 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: "/",
+    canonical: "https://www.eczanerehberi.org/nobetci-eczaneler",
   },
 
   openGraph: {
-    title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Rehberi",
-    description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi eczane rehberi",
+    title:
+      "Türkiye İl İlçe Nöbetçi Eczane Rehberi. Telefon Numaraları ve Adresleri",
+    description:
+      "Türkiye İl İlçe Nöbetçi Eczane Rehberi. Telefon Numaraları ve Adresleri",
     url: "/",
     siteName: "Eczane Rehberi",
     images: [
@@ -49,7 +52,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi eczane rehberi",
+    title: "Türkiye İl İlçe Eczane Rehberi",
+    description:
+      "Türkiye İl İlçe Nöbetçi Eczane Rehberi. Telefon Numaraları ve Adresleri",
     images: ["/images/logo.png"],
   },
 };

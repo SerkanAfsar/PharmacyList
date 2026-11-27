@@ -38,7 +38,7 @@ export default function CityListSearch({
               81 İl
             </CustomElement>
           </CustomElement>
-          <CustomElement as="span" className="text-sm">
+          <CustomElement as="span" className="text-sm md:hidden lg:block">
             Eczane listesine ve nöbetçi eczanelere ulaşmak için ilinizi seçin.
           </CustomElement>
         </CustomElement>

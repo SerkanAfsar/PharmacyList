@@ -3,7 +3,6 @@ import { AsyncSection } from "@/components/feedback";
 import DutyDistrictList from "./_components/duty-district-list";
 import HeaderLayoutWrapper from "./_components/header-layout-wrapper";
 import {
-  DateDayListLoader,
   DistrictListLoader,
   HeaderLayoutWrapperLoader,
 } from "@/components/loaders";
@@ -39,7 +38,7 @@ export default async function Layout({
             />
             <AsyncSection
               component={<DateDayList params={params} />}
-              fallback={<DateDayListLoader />}
+              fallback={null}
               title="Tarihler"
               className="flex items-center justify-center"
             />
