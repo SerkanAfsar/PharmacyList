@@ -74,9 +74,9 @@ export async function getDutyPharmacyListByCitySlug({
   "use cache";
   cacheTag(`DutyPharmacyList:${citySlug}:${districtSlug}:${dayType}`);
   cacheLife({
-    stale: 1800,
-    revalidate: 1800,
-    expire: 1860,
+    stale: 300, // 5 dakika istemci cache
+    revalidate: 300, // 5 dakika sonra cache yenileme
+    expire: 600, // 10 dakika sonra zorunlu yenileme
   });
   if (!citySlug) return notFound();
 
