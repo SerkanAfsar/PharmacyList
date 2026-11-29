@@ -5,6 +5,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { cn } from "@/lib/utils";
 import ScrollProvider from "@/providers/scroll-provider";
+import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="container">{children}</main>
           <Footer />
         </ScrollProvider>
+        <Analytics />
       </body>
     </html>
   );
