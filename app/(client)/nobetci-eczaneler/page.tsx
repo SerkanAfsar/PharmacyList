@@ -3,11 +3,12 @@ import { getCityList } from "@/actions";
 import { AsyncSection } from "@/components/feedback";
 import { CityListLoader } from "@/components/loaders";
 import CustomBreadCrumb from "@/components/ui/custom-breadcrumb";
+import { EnvValues } from "@/lib";
 import CityList from "@/sections/city-list-section";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.eczanerehberi.org"),
+  metadataBase: new URL(EnvValues.Site_Url),
 
   title: "Türkiye İl İlçe Nöbetçi Eczane Listesi",
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
   keywords: ["eczane", "nöbetçi eczane", "eczaneler", "nöbetçi eczaneler"],
 
-  authors: [{ name: "Eczane Rehberi" }],
+  authors: [{ name: "Eczane Listesi" }],
 
   robots: {
     index: true,
@@ -28,22 +29,22 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: "https://www.eczanerehberi.org/nobetci-eczaneler",
+    canonical: `${EnvValues.SiteName}/nobetci-eczaneler`,
   },
 
   openGraph: {
     title:
-      "Türkiye İl İlçe Nöbetçi Eczane Rehberi. Telefon Numaraları ve Adresleri",
+      "Türkiye İl İlçe Nöbetçi Eczane Listesi. Telefon Numaraları ve Adresleri",
     description:
-      "Türkiye İl İlçe Nöbetçi Eczane Rehberi. Telefon Numaraları ve Adresleri",
+      "Türkiye İl İlçe Nöbetçi Eczane Listesi. Telefon Numaraları ve Adresleri",
     url: "/",
-    siteName: "Eczane Rehberi",
+    siteName: "Eczane Listesi",
     images: [
       {
         url: "/images/logo.png",
         width: 1200,
         height: 630,
-        alt: "Eczane Rehberi",
+        alt: "Eczane Listesi",
       },
     ],
     locale: "tr_TR",
@@ -52,9 +53,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Türkiye İl İlçe Eczane Rehberi",
+    title: "Türkiye İl İlçe Eczane Listesi",
     description:
-      "Türkiye İl İlçe Nöbetçi Eczane Rehberi. Telefon Numaraları ve Adresleri",
+      "Türkiye İl İlçe Nöbetçi Eczane Listesi. Telefon Numaraları ve Adresleri",
     images: ["/images/logo.png"],
   },
 };

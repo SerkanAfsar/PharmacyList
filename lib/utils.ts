@@ -16,6 +16,7 @@ export const EnvValues: EnvDataType = {
   SECRET_KEY: process.env.SECRET_KEY!,
   PaginationCount: Number(process.env.NEXT_PUBLIC_PAGINATION!),
   GoogleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY!,
+  Site_Url: process.env.NEXT_PUBLIC_SITE_URL!,
 };
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

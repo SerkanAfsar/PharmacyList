@@ -8,7 +8,7 @@ export default function FooterBottom() {
       className="container mt-8 flex! w-full flex-col items-center justify-between gap-4 border-t border-gray-300 py-4 text-sm lg:flex-row"
     >
       <CustomElement as="span" className="text-center lg:text-left">
-        © {new Date().getFullYear()} Eczane Rehberi. Tüm hakları saklıdır.
+        © {new Date().getFullYear()} Eczane Listesi. Tüm hakları saklıdır.
       </CustomElement>
       <CustomElement>
         Powered By{" "}

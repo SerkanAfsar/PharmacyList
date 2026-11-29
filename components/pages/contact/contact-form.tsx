@@ -112,7 +112,7 @@ export default function ContactForm() {
             as="p"
             className="text-text-primary mt-3 text-center text-xs leading-5"
           >
-            Katkılarınızla daha faydalı bir eczane rehberi oluşturuyoruz.
+            Katkılarınızla daha faydalı bir Eczane Listesi oluşturuyoruz.
           </CustomElement>
         </CustomElement>
       </form>

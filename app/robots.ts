@@ -1,3 +1,4 @@
+import { EnvValues } from "@/lib";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.eczanerehberi.org/sitemap.xml",
+    sitemap: `${EnvValues.SiteName}/sitemap.xml`,
   };
 }

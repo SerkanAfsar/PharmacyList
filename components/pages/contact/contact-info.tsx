@@ -55,7 +55,7 @@ export default function ContactInfo() {
         as="p"
         className="text-text-primary mt-4 text-sm leading-7 sm:text-base"
       >
-        Eczane Rehberi, Türkiye genelindeki eczaneleri ve nöbetçi eczaneleri
+        Eczane Listesi, Türkiye genelindeki eczaneleri ve nöbetçi eczaneleri
         kolayca bulabilmeniz için hazırlandı. Amacımız, ihtiyaç duyduğunuz
         eczane bilgilerini sade ve erişilebilir bir şekilde bir araya getirmek.
       </CustomElement>

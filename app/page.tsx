@@ -1,19 +1,20 @@
 import { getCityList } from "@/actions";
 import { AsyncSection } from "@/components/feedback";
 import { CityListLoader } from "@/components/loaders";
+import { EnvValues } from "@/lib";
 import CityList from "@/sections/city-list-section";
 import HeroSection from "@/sections/hero-section";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.eczanerehberi.org"),
-  title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Rehberi",
+  metadataBase: new URL(EnvValues.Site_Url),
+  title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Listesi",
   description:
-    "Türkiye İl İlçe Eczane ve Günlük Nöbetçi eczane rehberi. Telefon numaraları ve adresleri",
+    "Türkiye İl İlçe Eczane ve Günlük Nöbetçi Eczane Listesi. Telefon numaraları ve adresleri",
 
   keywords: ["eczane", "nöbetçi eczane", "eczaneler", "nöbetçi eczaneler"],
 
-  authors: [{ name: "Eczane Rehberi" }],
+  authors: [{ name: "Eczane Listesi" }],
 
   robots: {
     index: true,
@@ -29,16 +30,16 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Rehberi",
-    description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi Eczane rehberi",
+    title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Listesi",
+    description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi Eczane Listesi",
     url: "/",
-    siteName: "Eczane Rehberi",
+    siteName: "Eczane Listesi",
     images: [
       {
         url: "/images/logo.png",
         width: 1200,
         height: 630,
-        alt: "Eczane Rehberi",
+        alt: "Eczane Listesi",
       },
     ],
     locale: "tr_TR",
@@ -47,8 +48,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Rehberi",
-    description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi Eczane rehberi",
+    title: "Türkiye İl İlçe Eczane ve Nöbetçi Eczane Listesi",
+    description: "Türkiye İl İlçe Eczane ve Günlük Nöbetçi Eczane Listesi",
     images: ["/images/logo.png"],
   },
 };

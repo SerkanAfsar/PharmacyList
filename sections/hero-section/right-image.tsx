@@ -9,7 +9,7 @@ export default function RightImage() {
         src={image}
         width={444}
         height={330}
-        alt="Eczane Rehberi"
+        alt="Eczane Listesi"
         priority
       />
       <SubItem />

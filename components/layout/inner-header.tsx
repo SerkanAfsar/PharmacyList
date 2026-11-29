@@ -43,7 +43,7 @@ export default function InnerHeader({
               <Map />
               <CustomElement as="span">{districtCount} İlçe</CustomElement>
               <CustomElement as="span" className="font-normal text-gray-600">
-                İl bazında eczane rehberi
+                İl bazında Eczane Listesi
               </CustomElement>
             </CustomElement>
           </CustomElement>

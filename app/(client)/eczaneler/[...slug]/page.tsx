@@ -11,6 +11,7 @@ import PharmacyListSection from "@/sections/pharmacy-list-section";
 import { notFound } from "next/navigation";
 import { CustomMetaProps } from "../../nobetci-eczaneler/[...slug]/page";
 import { Metadata } from "next";
+import { EnvValues } from "@/lib";
 
 export async function generateMetadata({
   params,
@@ -33,12 +34,12 @@ export async function generateMetadata({
   if (page && isNaN(Number(page))) return notFound();
   const pageNumber = page ? (Number(page) ?? 1) : 1;
 
-  const canonicalPathName = `https://www.eczanerehberi.org/eczaneler/${slug.join("/")}${page ? `?page=${pageNumber}` : ""}`;
+  const canonicalPathName = `${EnvValues.SiteName}/eczaneler/${slug.join("/")}${page ? `?page=${pageNumber}` : ""}`;
 
   const mainTitle = `${city.cityName} ${district ? district.districtName : ""}`;
 
   return {
-    metadataBase: new URL("https://www.eczanerehberi.org"),
+    metadataBase: new URL(EnvValues.Site_Url),
 
     title: `${mainTitle} Eczaneleri`,
 
@@ -46,7 +47,7 @@ export async function generateMetadata({
 
     keywords: ["nöbetçi eczane", `${mainTitle}`, "eczane"],
 
-    authors: [{ name: "Eczane Rehberi" }],
+    authors: [{ name: "Eczane Listesi" }],
 
     robots: {
       index: true,
@@ -66,13 +67,13 @@ export async function generateMetadata({
       description: `${mainTitle} Eczaneleri. ${mainTitle} Eczane Telefon Numaraları ve Adresleri`,
 
       url: canonicalPathName,
-      siteName: "Eczane Rehberi",
+      siteName: "Eczane Listesi",
       images: [
         {
           url: "/images/logo.png",
           width: 1200,
           height: 630,
-          alt: "Eczane Rehberi",
+          alt: "Eczane Listesi",
         },
       ],
       locale: "tr_TR",

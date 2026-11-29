@@ -1,7 +1,7 @@
 import { getDutyPharmacyListByCitySlug } from "@/actions";
 import GoogleMapsModal from "@/components/items/google-maps-modal";
 import { PharmacyContextProvider } from "@/contexts/pharmacy-item-context";
-import { dayDataFromSlug } from "@/lib";
+import { dayDataFromSlug, EnvValues } from "@/lib";
 import PharmacyListSection from "@/sections/pharmacy-list-section";
 import { Metadata } from "next";
 
@@ -15,7 +15,7 @@ export async function generateMetadata({
 }: CustomMetaProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const canonicalPathName = `https://www.eczanerehberi.org/nobetci-eczaneler/${slug.join("/")}`;
+  const canonicalPathName = `${EnvValues.SiteName}/nobetci-eczaneler/${slug.join("/")}`;
 
   const districtSlug = slug.length == 3 ? slug[1] : undefined;
 
@@ -49,7 +49,7 @@ export async function generateMetadata({
   }
 
   return {
-    metadataBase: new URL("https://www.eczanerehberi.org"),
+    metadataBase: new URL(EnvValues.Site_Url),
 
     title: `${mainTitle} Nöbetçi Eczaneleri`,
 
@@ -57,7 +57,7 @@ export async function generateMetadata({
 
     keywords: ["nöbetçi eczane", `${mainTitle}`, "eczane"],
 
-    authors: [{ name: "Eczane Rehberi" }],
+    authors: [{ name: "Eczane Listesi" }],
 
     robots: {
       index: true,
@@ -77,13 +77,13 @@ export async function generateMetadata({
       description: `${mainTitle} Nöbetçi Eczaneleri. ${mainTitle} Nöbetçi Eczane Telefon Numaraları ve Adresleri`,
 
       url: canonicalPathName,
-      siteName: "Eczane Rehberi",
+      siteName: "Eczane Listesi",
       images: [
         {
           url: "/images/logo.png",
           width: 1200,
           height: 630,
-          alt: "Eczane Rehberi",
+          alt: "Eczane Listesi",
         },
       ],
       locale: "tr_TR",
