@@ -3,12 +3,29 @@ import GoogleMapsModal from "@/components/items/google-maps-modal";
 import { PharmacyContextProvider } from "@/contexts/pharmacy-item-context";
 import { dayDataFromSlug, EnvValues } from "@/lib";
 import PharmacyListSection from "@/sections/pharmacy-list-section";
+import { DayType } from "@/types";
 import { Metadata } from "next";
 
 export type CustomMetaProps = {
   params: Promise<{ slug: string[] }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
+
+async function BaseFunc({
+  citySlug,
+  districtSlug,
+  dayType,
+}: {
+  citySlug: string;
+  districtSlug?: string;
+  dayType: DayType;
+}) {
+  return await getDutyPharmacyListByCitySlug({
+    citySlug,
+    districtSlug,
+    dayType,
+  });
+}
 
 export async function generateMetadata({
   params,
@@ -21,7 +38,7 @@ export async function generateMetadata({
 
   const dayType = dayDataFromSlug(slug[slug.length - 1]);
 
-  const result = await getDutyPharmacyListByCitySlug({
+  const result = await BaseFunc({
     citySlug: slug[0],
     districtSlug,
     dayType,
@@ -102,7 +119,7 @@ export default async function Page({
   return (
     <PharmacyContextProvider>
       <PharmacyListSection
-        func={getDutyPharmacyListByCitySlug({
+        func={BaseFunc({
           citySlug: slug[0],
           districtSlug,
           dayType,
