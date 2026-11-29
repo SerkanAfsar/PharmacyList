@@ -4,6 +4,7 @@ import DutyDistrictList from "./_components/duty-district-list";
 import HeaderLayoutWrapper from "./_components/header-layout-wrapper";
 import {
   CityListLoader,
+  CityNavigationInfoLoader,
   DateDayListLoader,
   DistrictListLoader,
   HeaderLayoutWrapperLoader,
@@ -35,7 +36,7 @@ export default async function Layout({
           <CustomElement className="flex-auto">
             <AsyncSection
               component={<CityNavigationInfo params={params} type="duty" />}
-              fallback={null}
+              fallback={<CityNavigationInfoLoader />}
               title="Linkler"
             />
             <AsyncSection
