@@ -4,7 +4,6 @@ import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { cn } from "@/lib/utils";
-import ScrollProvider from "@/providers/scroll-provider";
 import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -42,11 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
-        <ScrollProvider>
-          <Header />
-          <main className="container">{children}</main>
-          <Footer />
-        </ScrollProvider>
+        <Header />
+        <main className="container">{children}</main>
+        <Footer />
         <Analytics />
       </body>
     </html>
