@@ -33,7 +33,7 @@ export default async function Layout({
             className="w-full shrink-0 grow-0 rounded-xl border border-gray-300 p-3 lg:w-70"
             as={"aside"}
           />
-          <CustomElement className="flex-auto">
+          <CustomElement className="flex-auto max-lg:w-full">
             <AsyncSection
               component={<CityNavigationInfo params={params} type="duty" />}
               fallback={<CityNavigationInfoLoader />}

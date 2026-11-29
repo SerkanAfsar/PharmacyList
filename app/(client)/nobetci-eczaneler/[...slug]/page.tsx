@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   let ditrictName = "";
   if (districtSlug) {
-    ditrictName = result.data[dayType].items[0].districtName;
+    ditrictName = result.data[dayType].items[0]?.districtName;
   }
 
   let mainTitle = "";

@@ -213,7 +213,7 @@ export function DateDayListLoader() {
       {["w-6", "w-10", "w-8"].map((titleWidth, index) => (
         <div
           aria-hidden="true"
-          className={`flex flex-col items-center justify-center gap-1 rounded-xl bg-white px-6 py-2.5 text-xs font-bold`}
+          className={`flex flex-col items-center justify-center gap-1 rounded-xl bg-white px-6 py-2.5 text-xs font-bold max-lg:px-2`}
           key={`${titleWidth}_${index}`}
         >
           <Skeleton className={`h-4 ${titleWidth}`} />

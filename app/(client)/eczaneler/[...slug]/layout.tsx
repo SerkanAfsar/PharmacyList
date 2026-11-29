@@ -82,7 +82,7 @@ export default async function Layout({
             />
           </CustomElement>
 
-          <CustomElement className="flex-auto">
+          <CustomElement className="flex-auto max-lg:w-full">
             <AsyncSection
               component={<CityNavigationInfo params={params} type="normal" />}
               fallback={<CityNavigationInfoLoader />}
