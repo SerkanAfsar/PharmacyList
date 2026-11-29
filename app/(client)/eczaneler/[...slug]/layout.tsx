@@ -10,6 +10,7 @@ import InnerHeader from "@/components/layout/inner-header";
 import LayoutBreadCrumb from "@/components/layout/layout-breadcrumb";
 import LayoutInfo from "@/components/layout/layout-info";
 import LayoutPagination from "@/components/layout/layout-pagination";
+import { CityNavigationInfoLoader } from "@/components/loaders";
 import CityNavigationInfo from "@/components/pages/city-detail/city-navigation-info";
 
 import { CityUrlGenerator } from "@/lib";
@@ -84,7 +85,7 @@ export default async function Layout({
           <CustomElement className="flex-auto">
             <AsyncSection
               component={<CityNavigationInfo params={params} type="normal" />}
-              fallback={null}
+              fallback={<CityNavigationInfoLoader />}
               title="Linkler"
             />
             <CustomElement className="mt-4 grid! w-full grid-cols-1 gap-4 md:grid-cols-2">

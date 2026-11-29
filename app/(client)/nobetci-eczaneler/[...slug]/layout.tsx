@@ -35,7 +35,7 @@ export default async function Layout({
           <CustomElement className="flex-auto">
             <AsyncSection
               component={<CityNavigationInfo params={params} type="duty" />}
-              fallback={<CityListLoader />}
+              fallback={null}
               title="Linkler"
             />
             <AsyncSection

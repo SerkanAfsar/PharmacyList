@@ -30,6 +30,34 @@ export const CityListLoader = () => {
   );
 };
 
+export function CityNavigationInfoLoader({
+  type = "normal",
+}: {
+  type?: "normal" | "duty";
+}) {
+  return (
+    <div
+      aria-label="Şehir eczane bağlantıları yükleniyor"
+      className="grid w-full grid-cols-2 items-center justify-center gap-2 text-sm font-semibold"
+      role="status"
+    >
+      {[
+        { value: "normal", width: "max-w-28" },
+        { value: "duty", width: "max-w-40" },
+      ].map(({ value, width }) => (
+        <div
+          aria-hidden="true"
+          className={`border-lightblue flex h-full items-center justify-center rounded-lg border px-1 py-4 ${type === value ? "bg-lightblue" : ""}`}
+          key={value}
+        >
+          <Skeleton className={`h-4 w-4/5 ${width} md:h-5`} />
+        </div>
+      ))}
+      <span className="sr-only">Şehir eczane bağlantıları yükleniyor</span>
+    </div>
+  );
+}
+
 export function DistrictListLoader() {
   return (
     <aside
