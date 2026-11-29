@@ -3,6 +3,8 @@ import { AsyncSection } from "@/components/feedback";
 import DutyDistrictList from "./_components/duty-district-list";
 import HeaderLayoutWrapper from "./_components/header-layout-wrapper";
 import {
+  CityListLoader,
+  DateDayListLoader,
   DistrictListLoader,
   HeaderLayoutWrapperLoader,
 } from "@/components/loaders";
@@ -33,12 +35,12 @@ export default async function Layout({
           <CustomElement className="flex-auto">
             <AsyncSection
               component={<CityNavigationInfo params={params} type="duty" />}
-              fallback={null}
+              fallback={<CityListLoader />}
               title="Linkler"
             />
             <AsyncSection
               component={<DateDayList params={params} />}
-              fallback={null}
+              fallback={<DateDayListLoader />}
               title="Tarihler"
               className="flex items-center justify-center"
             />

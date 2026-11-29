@@ -15,7 +15,7 @@ export async function generateMetadata({
 }: CustomMetaProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const canonicalPathName = `${EnvValues.SiteName}/nobetci-eczaneler/${slug.join("/")}`;
+  const canonicalPathName = `${EnvValues.Site_Url}/nobetci-eczaneler/${slug.join("/")}`;
 
   const districtSlug = slug.length == 3 ? slug[1] : undefined;
 
@@ -50,15 +50,10 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(EnvValues.Site_Url),
-
     title: `${mainTitle} Nöbetçi Eczaneleri`,
-
     description: `${mainTitle} Nöbetçi Eczaneleri. ${mainTitle} Nöbetçi Eczane Telefon Numaraları ve Adresleri`,
-
     keywords: ["nöbetçi eczane", `${mainTitle}`, "eczane"],
-
     authors: [{ name: "Eczane Listesi" }],
-
     robots: {
       index: true,
       follow: true,
@@ -67,15 +62,12 @@ export async function generateMetadata({
         follow: true,
       },
     },
-
     alternates: {
       canonical: canonicalPathName,
     },
-
     openGraph: {
       title: `${mainTitle} Nöbetçi Eczaneleri`,
       description: `${mainTitle} Nöbetçi Eczaneleri. ${mainTitle} Nöbetçi Eczane Telefon Numaraları ve Adresleri`,
-
       url: canonicalPathName,
       siteName: "Eczane Listesi",
       images: [
@@ -89,7 +81,6 @@ export async function generateMetadata({
       locale: "tr_TR",
       type: "website",
     },
-
     twitter: {
       card: "summary_large_image",
       title: `${mainTitle} Nöbetçi Eczaneleri`,

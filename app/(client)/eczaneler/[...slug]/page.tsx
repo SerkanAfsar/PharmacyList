@@ -34,7 +34,7 @@ export async function generateMetadata({
   if (page && isNaN(Number(page))) return notFound();
   const pageNumber = page ? (Number(page) ?? 1) : 1;
 
-  const canonicalPathName = `${EnvValues.SiteName}/eczaneler/${slug.join("/")}${page ? `?page=${pageNumber}` : ""}`;
+  const canonicalPathName = `${EnvValues.Site_Url}/eczaneler/${slug.join("/")}${page ? `?page=${pageNumber}` : ""}`;
 
   const mainTitle = `${city.cityName} ${district ? district.districtName : ""}`;
 
